@@ -1,0 +1,13 @@
+/target
+node_modules
+dist
+dist-ssr
+*.local
+.DS_Store
+.idea
+*.log
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+src-tauri/target
+src-tauri/gen/schemas
