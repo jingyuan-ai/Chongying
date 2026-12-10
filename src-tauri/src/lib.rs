@@ -5,7 +5,8 @@ use chongying_core::{
 use tauri::State;
 
 fn engine(state: &State<'_, Engine>) -> Engine {
-    (*state).clone()
+    // `State` 自己实现了 Clone，克隆的是守卫。要复制里面的 Engine，得先取出内部引用。
+    state.inner().clone()
 }
 
 async fn spawn<T: Send + 'static>(
