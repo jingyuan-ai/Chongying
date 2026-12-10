@@ -577,7 +577,8 @@ fn is_regular_file(meta: &Metadata) -> bool {
 
 #[cfg(target_os = "macos")]
 fn is_dataless(meta: &Metadata) -> bool {
-    use std::os::unix::fs::MetadataExt;
+    // `st_flags` 只在 Darwin 的 MetadataExt 上，Unix 那份 trait 没有这个方法。
+    use std::os::macos::fs::MetadataExt;
     const SF_DATALESS: u32 = 0x4000_0000;
     meta.st_flags() & SF_DATALESS != 0
 }
