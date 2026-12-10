@@ -1,0 +1,19 @@
+[package]
+name = "chongying-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "重影的本地开发服务"
+publish = false
+
+[[bin]]
+name = "chongying-server"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.8"
+chongying-core = { path = "../core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal"] }
+tower-http = { version = "0.6", features = ["fs"] }

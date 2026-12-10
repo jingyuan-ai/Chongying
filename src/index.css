@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Noto Sans SC", "Source Han Sans SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti TC", "WenQuanYi Micro Hei", "Droid Sans Fallback", serif;
+  --font-mono: "SF Mono", "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #1c1712;
+  --color-paper: #efe6d8;
+  --color-paper-2: #f6f0e6;
+  --color-card: #fffaf3;
+  --color-line: #e0d5c6;
+  --color-rail: #241c16;
+  --color-cream: #f4ecdf;
+  --color-copper: #d4652f;
+  --color-copper-2: #a84b1e;
+  --color-moss: #1f6a45;
+  --color-amber: #8a5a12;
+  --color-muted: #74695e;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #f0c2a4;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: #d4652f;
+}
+
+.mac-app .rail-pad {
+  padding-top: 38px;
+}
+
+@keyframes chongying-slide {
+  0% {
+    transform: translateX(-70%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.indeterminate {
+  position: relative;
+  overflow: hidden;
+}
+
+.indeterminate > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: #d4652f;
+  animation: chongying-slide 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .indeterminate > span {
+    animation: none;
+    width: 100%;
+    opacity: 0.45;
+  }
+}
