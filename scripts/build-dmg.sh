@@ -10,4 +10,4 @@ fi
 export MACOSX_DEPLOYMENT_TARGET="${MACOSX_DEPLOYMENT_TARGET:-15.0}"
 npm run build:dmg
 echo
-echo "安装包在 src-tauri/target/release/bundle/dmg/"
+echo "安装包在 target/release/bundle/dmg/"

@@ -13,7 +13,7 @@ npm install
 npm run build:dmg
 ```
 
-产物在 `src-tauri/target/release/bundle/dmg/`。打开 DMG，把「重影」拖到「应用程序」。
+产物在 `target/release/bundle/dmg/`。打开 DMG，把「重影」拖到「应用程序」。
 
 也可以用仓库里的 GitHub Actions 工作流 `macOS DMG`（推送 `v*` 标签，或手动运行）。它在 `macos-15` 上打包，并把部署目标设为 macOS 15.0。
 
